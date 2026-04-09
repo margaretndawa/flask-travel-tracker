@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список городов</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eaf4ff;
+            color: #1f2d3d;
+        }
+
+        header {
+            background: linear-gradient(to right, #4facfe, #00c6ff);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 70%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-image {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2b6cb0;
+        }
+
+        form {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 220px;
+            border: 1px solid #bcd;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 16px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            background: #4facfe;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3399ff;
+        }
+
+        .clear-btn {
+            background: #ff6b6b;
+        }
+
+        .clear-btn:hover {
+            background: #e05555;
+        }
+
+        .card {
+            background: #f7fbff;
+            border-left: 5px solid #4facfe;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+        }
+
+        .empty {
+            text-align: center;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    Список посещённых городов
+</header>
+
+<div class="container">
+    <img src="{{ url_for('static', filename='travel.jpg') }}" alt="Путешествия" class="top-image">
+
+    <h2>Добавить город</h2>
+
+    <form method="POST">
+        <input type="text" name="town" placeholder="Введите город" required>
+        <input type="date" name="visit_date" required>
+        <button type="submit">Добавить</button>
+    </form>
+
+    <form method="POST" action="/clear">
+        <button type="submit" class="clear-btn">Clear</button>
+    </form>
+
+    <hr>
+
+    {% if visits %}
+        {% for visit in visits %}
+            <div class="card">
+                <strong>Город:</strong> {{ visit.town }}<br>
+                <strong>Дата посещения:</strong> {{ visit.formatted_date }}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty">Пока записей нет</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
