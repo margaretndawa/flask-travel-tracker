@@ -23,6 +23,17 @@ python app.py
 
 Open the local address printed by Flask (normally http://127.0.0.1:5000). The application creates its database on startup. The commands above assume macOS or Linux.
 
+## Manual smoke test
+
+After starting the application locally:
+
+1. Open the homepage and submit a town and a visit date.
+2. Confirm the new visit appears in the list and that the date is displayed as `DD.MM.YYYY`.
+3. Restart the development server and reload the homepage to check that the record persists.
+4. In a disposable local database, submit the clear action and verify that the list is empty. This operation deletes all visit records.
+
+These checks are a manual verification procedure, not an automated test suite. The application was inspected to prepare these steps; they have not been executed as part of this documentation update.
+
 ## Status and limitations
 
 This is coursework. The development server runs in debug mode; it is not intended for public deployment. Authentication, production configuration, robust input validation and automated tests are not included in the current implementation.
