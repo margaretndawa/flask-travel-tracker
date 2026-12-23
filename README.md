@@ -21,7 +21,7 @@ python -m pip install Flask Flask-SQLAlchemy
 python app.py
 ```
 
-Open the local address printed by Flask (normally http://127.0.0.1:5000). The application creates its database on startup. The commands above assume macOS or Linux.
+Open the local address printed by Flask (normally http://127.0.0.1:5000). The application creates its database on startup. The commands above assume macOS or Linux. With Flask-SQLAlchemy 3.x, the SQLite database is stored at `instance/cities.db` relative to the application directory.
 
 ## Manual smoke test
 
